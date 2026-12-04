@@ -1,0 +1,5 @@
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Сборка видео: рабочие файлы и результат
+video/*/out/
