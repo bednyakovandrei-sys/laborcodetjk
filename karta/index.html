@@ -120,7 +120,7 @@ aside.open{transform:none}
 <div id="map">
 <nav class="chips" id="chips" aria-label="Темы"></nav>
 <svg id="svg" aria-label="Карта статей 1–60 Трудового кодекса"><g id="vp"><g id="tg"></g><g id="lg"></g><g id="ag"></g></g><g id="lab"></g></svg>
-<div class="legend"><span><i></i>прямая отсылка в тексте ТК</span><span><i class="d"></i>связь по смыслу</span><span>пунктирный пузырь — статьи дальше ст. 60</span></div>
+<div class="legend"><span>обведены — статьи, связанные с выбранной</span><span>пунктирный пузырь — статьи дальше ст. 60</span></div>
 <div id="cards"></div>
 <div id="tip"></div>
 </div>
@@ -162,7 +162,7 @@ const svg=d3.select('#svg'),vp=d3.select('#vp'),lab=d3.select('#lab'),mapEl=docu
 let W=1,H=1,T=d3.zoomIdentity,sel=null,hits=new Set();
 const tc=d3.select('#tg').selectAll('circle').data(tnodes).join('circle').attr('class',d=>'tc'+(d.data.t.id==='g'?' ghost':'')).attr('r',d=>d.r)
  .style('stroke',d=>col(d.data.t.id)).style('fill',d=>d.data.t.id==='g'?'transparent':`color-mix(in srgb, ${col(d.data.t.id)} 9%, transparent)`);
-const ln=d3.select('#lg').selectAll('path').data(D.links).join('path').attr('class',l=>'ln '+l.k);
+const ln=d3.select('#lg').selectAll('path').data([]).join('path').attr('class',l=>'ln '+l.k);
 const ac=d3.select('#ag').selectAll('circle').data(D.arts).join('circle').attr('class',a=>'ac'+(a.topic==='g'?' ghost':'')).attr('r',a=>a.node.r)
  .style('fill',a=>a.topic==='g'?'var(--panel)':col(a.topic));
 function place(){
@@ -254,7 +254,7 @@ function zoomArt(n){const a=AR.get(n),[x,y]=pos(a),h=a.node.r*.7;zoomBox(x-h,y-h
 function focusArt(n){const a=AR.get(n),[x,y]=pos(a),hv=visH();if(a.node.r*T.k>=12&&T.applyX(x)>0&&T.applyX(x)<W&&T.applyY(y)>20&&T.applyY(y)<hv-10)return;zoomTopic(a.topic)}
 function home(){
  panel.classList.remove('open');
- panel.innerHTML=`<h2>Как читать карту</h2><p>Цветные пузыри — темы статей 1–60 (у каждой подписаны главы), пунктирный — статьи дальше по кодексу, к которым ведут связи. Сплошная нить — кодекс сам ссылается на статью; пунктирная — связь по смыслу. Приблизьте статью сильнее — внутри пузыря откроются её суть и полный текст.</p>
+ panel.innerHTML=`<h2>Как читать карту</h2><p>Цветные пузыри — темы статей 1–60 (у каждой подписаны главы), пунктирный — статьи дальше по кодексу, к которым ведут связи. Нажмите статью — связанные с ней статьи обведутся на карте, а их список с пояснениями появится в карточке («отсылка в тексте» — кодекс сам ссылается, «по смыслу» — моя разметка). Приблизьте статью сильнее — внутри пузыря откроются её суть и полный текст.</p>
  <h3>Темы</h3><ul class="tops">${D.topics.map(t=>`<li><button type="button" data-t="${t.id}"><b style="background:${col(t.id)}"></b>${esc(t.name)}<span>${esc(t.sub)}</span></button></li>`).join('')}</ul>
  <p class="note">Раскладка, которую вы перетащили, запоминается в этом браузере. Поиск ищет по номеру, названию, сути и полному тексту.</p>`;
  panel.querySelectorAll('.tops button').forEach(b=>b.onclick=()=>zoomTopic(b.dataset.t));
