@@ -106,7 +106,9 @@ li.h{visibility:hidden}
 li b{flex:none;width:58px;height:58px;border-radius:50%;background:#0a7a3d;color:#ffffff;font-size:32px;
  display:flex;align-items:center;justify-content:center;margin-top:-2px}
 .many li{font-size:36px;padding:16px 28px;margin-bottom:20px}.many li b{width:50px;height:50px;font-size:28px}
-.many{top:360px}
+.main{position:absolute;left:120px;top:100px;width:1380px;height:840px;display:flex;flex-direction:column}
+.main .kicker,.main h1,.main ul{position:static;width:auto}.main h1{margin:14px 0 46px;font-size:68px}
+.main ul.many li{margin-bottom:18px}.six li{font-size:31px;padding:12px 24px;margin-bottom:14px}.six li b{width:44px;height:44px;font-size:24px}
 .big{position:absolute;right:150px;top:150px;font-size:150px;font-weight:800;color:#0a7a3d}
 .ref{position:absolute;left:120px;bottom:60px;font-size:28px;padding:12px 24px;border-radius:40px;
  background:#fff6db;color:#6b4f00;border:1px solid #e6c25a}
@@ -134,9 +136,9 @@ def slide_html(sc, show, idx, total):
                       for i, t in enumerate(bl))
         wm = f'<div class="wm">{e(sc["num"])}</div>' if sc.get("num") else ""
         big = f'<div class="big">{e(sc["big"])}</div>' if sc.get("big") else ""
-        cls = "many" if len(bl) > 3 else ""
-        body = (f'{flag}{wm}{big}<div class="kicker">{e(sc["kicker"])}</div><h1>{e(sc["title"])}</h1>'
-                f'<ul class="{cls}">{lis}</ul><div class="ref">{e(sc["ref"])}</div>{brand}{prog}')
+        cls = "many six" if len(bl) > 4 else ("many" if len(bl) > 3 else "")
+        body = (f'{flag}{wm}{big}<div class="main"><div class="kicker">{e(sc["kicker"])}</div><h1>{e(sc["title"])}</h1>'
+                f'<ul class="{cls}">{lis}</ul></div><div class="ref">{e(sc["ref"])}</div>{brand}{prog}')
     return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>'
 
 
@@ -151,7 +153,7 @@ h1{position:absolute;left:70px;top:160px;width:820px;font-size:100px;line-height
 .s{position:absolute;left:70px;bottom:70px;font-size:44px;font-weight:700;background:#cc0000;color:#fff;padding:10px 26px;border-radius:12px}
 </style></head><body><div class="flag"><i class="r"></i><i class="w"></i><i class="g"></i></div>
 <div class="n">3</div><div class="k">КОДЕКСИ МЕҲНАТИ ҶТ · М. 28</div>
-<h1>МӮҲЛАТИ САНҶИШ</h1><div class="s">7 қоида · то 3 моҳ</div></body></html>"""
+<h1>МӮҲЛАТИ САНҶИШ</h1><div class="s">9 қоида · м. 42 ё 27?</div></body></html>"""
 
 
 def render_slides(states, total, outdir):
