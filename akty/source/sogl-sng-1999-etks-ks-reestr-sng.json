@@ -1,0 +1,22 @@
+{
+ "_source": "Единый реестр правовых актов СНГ, https://eccis.org/reestrv2/api/v1/document/871 (выборка полей, флаги стран и служебные поля опущены); текст — https://eccis.org/document/871; выгружено 08.12.2026",
+ "registrationNumber": "871",
+ "name": "Соглашение о сотрудничестве по применению Единого тарифно-квалификационного справочника работ и профессий рабочих и Квалификационного справочника должностей служащих",
+ "decisionMaker": "Совет глав правительств Содружества Независимых Государств",
+ "signingDate": "1999-01-13",
+ "signingLocation": "Саратов",
+ "status": "Вступил в силу",
+ "signingCondition": "Требует выполнения ВГП",
+ "signingConditionsText": "Статья 13. Настоящее Соглашение вступает в силу со дня его подписания, а для государств-участников, законодательство которых требует выполнения внутригосударственных процедур, необходимых для вступления его в силу, - с даты представления соответствующих документов депозитарию.",
+ "signingMark": "Статья 15. Настоящее Соглашение действует в течение пяти лет со дня его вступления в силу. По истечении этого срока Соглашение автоматически продлевается каждый раз на один год, если Стороны не примут иного решения.",
+ "stateParticipants": [
+  {"state": "Кыргызская Республика", "signingDate": "1999-01-13", "docStateStatus": true, "noticeDepositionDate": "2000-08-10", "approvalDate": "2000-08-10", "noticeType": "уведомление о ВГП"},
+  {"state": "Республика Молдова", "signingDate": "1999-01-13", "docStateStatus": false, "noticeDepositionDate": "2000-09-11", "noticeType": "о необходимости выполнения внутригосударственных процедур"},
+  {"state": "Грузия", "signingDate": "1999-01-13", "docStateStatus": false},
+  {"state": "Республика Казахстан", "signingDate": "1999-01-13", "docStateStatus": true, "noticeDepositionDate": "2003-01-28", "approvalDate": "2003-01-28", "noticeType": "уведомление о ВГП"},
+  {"state": "Республика Армения", "signingDate": "1999-01-13", "docStateStatus": true, "noticeDepositionDate": "2000-04-27", "approvalDate": "2000-04-27", "noticeType": "уведомление о ВГП"},
+  {"state": "Республика Беларусь", "signingDate": "1999-01-13", "docStateStatus": true, "noticeDepositionDate": "1999-05-28", "approvalDate": "1999-05-28", "noticeType": "уведомление о ВГП"},
+  {"state": "Республика Таджикистан", "signingDate": "1999-01-13", "docStateStatus": true, "noticeDepositionDate": "2000-12-01", "approvalDate": "2000-12-01", "noticeType": "уведомление о ВГП"},
+  {"state": "Российская Федерация", "signingDate": "1999-01-13", "docStateStatus": false, "exitDepositionNoticeDate": "2007-03-16", "exitDate": "2007-03-16", "exitNoticeType": "уведомление о намерении не становиться участником"}
+ ]
+}
