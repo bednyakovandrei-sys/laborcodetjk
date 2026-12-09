@@ -153,7 +153,7 @@ h1{position:absolute;left:70px;top:160px;width:820px;font-size:100px;line-height
 .s{position:absolute;left:70px;bottom:70px;font-size:44px;font-weight:700;background:#cc0000;color:#fff;padding:10px 26px;border-radius:12px}
 </style></head><body><div class="flag"><i class="r"></i><i class="w"></i><i class="g"></i></div>
 <div class="n">3</div><div class="k">КОДЕКСИ МЕҲНАТИ ҶТ · М. 28</div>
-<h1>МӮҲЛАТИ САНҶИШ</h1><div class="s">9 қоида · м. 42 ё 27?</div></body></html>"""
+<h1>МӮҲЛАТИ САНҶИШ</h1><div class="s">9 қоида · рӯйхати пурра</div></body></html>"""
 
 
 def render_slides(states, total, outdir):
@@ -186,7 +186,22 @@ def main():
     ap.add_argument("--model", default="eleven_v4")
     ap.add_argument("--speed", type=float, default=None)
     ap.add_argument("--out", default=str(HERE / "out"))
+    ap.add_argument("--script-only", action="store_true",
+                    help="только subtitles.srt с оценочными таймингами (без озвучки и видео) — для вычитки сценария")
     a = ap.parse_args()
+    if a.script_only:
+        data = json.loads((HERE / "scenes.json").read_text())
+        out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
+        t, rows = 0.6, []
+        for s in data["scenes"]:
+            for j, l in enumerate(s["lines"]):
+                d = max(1.2, len(l["text"]) / 13.5)  # ~13,5 знака/с — темп черновой озвучки
+                rows.append((t, t + d, l["text"]))
+                t += d + (PAUSE_SCENE if j == len(s["lines"]) - 1 else PAUSE_LINE)
+        (out / "subtitles.srt").write_text("".join(
+            f"{i}\n{srt_time(x)} --> {srt_time(y)}\n{txt}\n\n" for i, (x, y, txt) in enumerate(rows, 1)), encoding="utf-8")
+        print(f"Сценарий: {out/'subtitles.srt'} ({len(rows)} фраз, ~{t/60:.1f} мин)")
+        return
     if a.speed is None:
         a.speed = 1.0 if a.tts == "elevenlabs" else 1.15
     data = json.loads((HERE / "scenes.json").read_text())
