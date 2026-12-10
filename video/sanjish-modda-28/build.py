@@ -266,7 +266,7 @@ def main():
     cl.write_text("".join(f"file '{c}'\n" for c in clips))
     final = out / f"video-{a.tts}.mp4"
     sh("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(cl), "-i", str(audio), "-map", "0:v", "-map", "1:a",
-       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final))
+       "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final))
     (out / "subtitles.srt").write_text("".join(
         f"{i}\n{srt_time(s)} --> {srt_time(e)}\n{txt}\n\n" for i, (s, e, txt) in enumerate(srt, 1)), encoding="utf-8")
     print(f"Готово: {final} ({t:.1f} с), {out/'subtitles.srt'}, {out/'thumbnail.png'}")
