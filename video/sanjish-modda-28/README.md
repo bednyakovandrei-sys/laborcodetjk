@@ -21,3 +21,18 @@ python3 video/sanjish-modda-28/build.py --tts mms
 ```
 
 Нужны `ffmpeg` и python-пакет `playwright` с Chromium (путь к браузеру можно задать в `CHROMIUM_PATH`).
+
+## Готовые файлы для сайта (`release/`, в git)
+
+- `sanjish-modda-28-720p.mp4` — 1280×720, ~5,9 МБ, 6:24, озвучка ElevenLabs (eleven_v4, tg), `faststart` — играет потоково.
+- `sanjish-modda-28.tg.vtt` — субтитры для `<track>` (WebVTT); `.srt` — для YouTube.
+- `poster.jpg` — обложка до нажатия «Play».
+
+```html
+<video controls preload="metadata" playsinline poster="poster.jpg" width="100%">
+  <source src="sanjish-modda-28-720p.mp4" type="video/mp4">
+  <track kind="subtitles" srclang="tg" label="Тоҷикӣ" src="sanjish-modda-28.tg.vtt">
+</video>
+```
+
+Голос сделан на бесплатном тарифе ElevenLabs: для коммерческого или публичного использования сверить их условия.
