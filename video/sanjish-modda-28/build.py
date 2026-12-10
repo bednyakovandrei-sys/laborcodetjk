@@ -37,7 +37,9 @@ def api_key():
             if line.startswith("ELEVENLABS_API_KEY="):
                 k = line.split("=", 1)[1].strip().strip('"').strip("'")
     if not k:
-        sys.exit("Нет ELEVENLABS_API_KEY (переменная окружения или .env в корне репозитория).")
+        # ключ может храниться как network secret окружения: прокси сам подставит заголовок xi-api-key
+        print("ELEVENLABS_API_KEY не найден — запрос уйдёт с заглушкой (рассчитано на network secret окружения).")
+        k = "set-by-proxy"
     return k
 
 
